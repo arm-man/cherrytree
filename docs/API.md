@@ -221,7 +221,7 @@ Expected 400 codes: REQUIRED_FIELD_MISSING (malformed JSON/body, missing/invalid
 The following data is expected to be loaded by Server Components through server-side functions rather than by calling the application's own API:
 
 - The main Cherry Tree page.
-- The Cherry Kin, Spouses & Ancestors list.
+- The Cherry Kin and Spouses list.
 - The Add/Edit Cherry Kin pages.
 - The Add/Edit Spouse pages.
 - The Add/Edit Ancestor pages.

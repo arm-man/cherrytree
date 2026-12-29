@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
 import { getLocalDateOnly } from "@/app/date-calculations";
@@ -108,7 +108,13 @@ export function PersonForm({
     person?.id === 1
       ? undefined
       : people.find((candidate) => candidate.id === values.parentId);
-  const returnUrl = adminPeopleUrl("/admin/people", search, type);
+  const showAncestorControls = useSearchParams().get("ancestors") === "true";
+  const returnUrl = adminPeopleUrl(
+    "/admin/people",
+    search,
+    type,
+    showAncestorControls,
+  );
 
   function change(
     field: keyof PersonValues,
@@ -269,9 +275,7 @@ export function PersonForm({
                   name={field.name}
                   type="checkbox"
                   checked={values.isStepOrAdopted}
-                  onChange={(event) =>
-                    change(field.name, event.target.checked)
-                  }
+                  onChange={(event) => change(field.name, event.target.checked)}
                 />
                 <span>{field.label}</span>
               </label>

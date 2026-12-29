@@ -60,10 +60,13 @@ export function filterAdminRows(
 export function adminPeopleUrl(
   path: string,
   search: string,
-  type: AdminRowFilter = "all",
+  type: AdminRowFilter,
+  showAncestorControls = false,
 ): string {
   const query = new URLSearchParams();
   if (search) query.set("search", search);
-  if (type !== "all") query.set("type", type);
+  if (showAncestorControls) query.set("ancestors", "true");
+  if (type !== "all" && (type !== "ancestor" || showAncestorControls))
+    query.set("type", type);
   return `${path}${query.size ? `?${query}` : ""}`;
 }

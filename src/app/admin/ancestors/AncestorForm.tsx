@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import { getLocalDateOnly } from "@/app/date-calculations";
 import type { AdminRowFilter } from "../people/admin-display";
@@ -76,7 +77,13 @@ export function AncestorForm({
     getToday,
     getServerToday,
   );
-  const returnUrl = adminPeopleUrl("/admin/people", search, type);
+  const showAncestorControls = useSearchParams().get("ancestors") === "true";
+  const returnUrl = adminPeopleUrl(
+    "/admin/people",
+    search,
+    type,
+    showAncestorControls,
+  );
 
   function change(field: keyof AncestorValues, value: string): void {
     setValues((current) => ({ ...current, [field]: value }));

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
 import { calculateAge, getLocalDateOnly } from "@/app/date-calculations";
@@ -90,7 +90,13 @@ export function PartnerForm({
         )
       : [],
   );
-  const returnUrl = adminPeopleUrl("/admin/people", search, type);
+  const showAncestorControls = useSearchParams().get("ancestors") === "true";
+  const returnUrl = adminPeopleUrl(
+    "/admin/people",
+    search,
+    type,
+    showAncestorControls,
+  );
 
   function change(
     field: keyof PartnerValues,

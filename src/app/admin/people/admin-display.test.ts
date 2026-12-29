@@ -75,7 +75,18 @@ test("admin navigation preserves both filters and safely encodes search text", (
   );
   assert.equal(adminPeopleUrl("/admin/people", "", "all"), "/admin/people");
   assert.equal(
-    adminPeopleUrl("/admin/ancestors/1/edit", "Ada & Sam", "ancestor"),
-    "/admin/ancestors/1/edit?search=Ada+%26+Sam&type=ancestor",
+    adminPeopleUrl("/admin/ancestors/1/edit", "Ada & Sam", "ancestor", true),
+    "/admin/ancestors/1/edit?search=Ada+%26+Sam&ancestors=true&type=ancestor",
+  );
+});
+
+test("ancestor controls persist independently of the selected type", () => {
+  assert.equal(
+    adminPeopleUrl("/admin/people", "", "all", true),
+    "/admin/people?ancestors=true",
+  );
+  assert.equal(
+    adminPeopleUrl("/admin/people", "", "ancestor"),
+    "/admin/people",
   );
 });

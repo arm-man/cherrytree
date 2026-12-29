@@ -13,36 +13,58 @@ import styles from "./admin.module.css";
 export function AdminPeopleList({ rows }: { rows: AdminListRow[] }) {
   const params = useSearchParams();
   const search = params.get("search") ?? "";
-  const type = parseAdminRowFilter(params.get("type"));
+  const showAncestorControls = params.get("ancestors") === "true";
+  const requestedType = parseAdminRowFilter(params.get("type"));
+  const type =
+    requestedType === "ancestor" && !showAncestorControls
+      ? "all"
+      : requestedType;
   const router = useRouter();
   const matches = filterAdminRows(rows, search, type);
 
   return (
     <>
       <div className={styles.heading}>
-        <h1>Cherry Kin, Spouses &amp; Ancestors</h1>
+        <h1>Cherry Kin and Spouses</h1>
         <div className={styles.actions}>
           <Link
             className={styles.primary}
-            href={adminPeopleUrl("/admin/people/new", search, type)}
+            href={adminPeopleUrl(
+              "/admin/people/new",
+              search,
+              type,
+              showAncestorControls,
+            )}
             prefetch={false}
           >
             Add Cherry Kin
           </Link>
           <Link
             className={styles.primary}
-            href={adminPeopleUrl("/admin/partners/new", search, type)}
+            href={adminPeopleUrl(
+              "/admin/partners/new",
+              search,
+              type,
+              showAncestorControls,
+            )}
             prefetch={false}
           >
             Add Spouse
           </Link>
-          <Link
-            className={styles.primary}
-            href={adminPeopleUrl("/admin/ancestors/new", search, type)}
-            prefetch={false}
-          >
-            Add Ancestor
-          </Link>
+          {showAncestorControls && (
+            <Link
+              className={styles.primary}
+              href={adminPeopleUrl(
+                "/admin/ancestors/new",
+                search,
+                type,
+                showAncestorControls,
+              )}
+              prefetch={false}
+            >
+              Add Ancestor
+            </Link>
+          )}
         </div>
       </div>
       <div className={styles.search}>
@@ -57,7 +79,12 @@ export function AdminPeopleList({ rows }: { rows: AdminListRow[] }) {
               window.history.replaceState(
                 null,
                 "",
-                adminPeopleUrl("/admin/people", event.target.value, type),
+                adminPeopleUrl(
+                  "/admin/people",
+                  event.target.value,
+                  type,
+                  showAncestorControls,
+                ),
               )
             }
           />
@@ -75,6 +102,7 @@ export function AdminPeopleList({ rows }: { rows: AdminListRow[] }) {
                   "/admin/people",
                   search,
                   parseAdminRowFilter(event.target.value),
+                  showAncestorControls,
                 ),
               )
             }
@@ -82,14 +110,14 @@ export function AdminPeopleList({ rows }: { rows: AdminListRow[] }) {
             <option value="all">All</option>
             <option value="cherryKin">Cherry Kin</option>
             <option value="spouse">Spouse</option>
-            <option value="ancestor">Ancestor</option>
+            {showAncestorControls && <option value="ancestor">Ancestor</option>}
           </select>
         </div>
       </div>
       <div
         className="table-scroll"
         role="region"
-        aria-label="Cherry Kin, Spouses & Ancestors"
+        aria-label="Cherry Kin and Spouses"
         tabIndex={0}
       >
         <table className={styles.table}>
@@ -115,6 +143,7 @@ export function AdminPeopleList({ rows }: { rows: AdminListRow[] }) {
                 `/admin/${person.type === "cherryKin" ? "people" : person.type === "spouse" ? "partners" : "ancestors"}/${person.id}/edit`,
                 search,
                 type,
+                showAncestorControls,
               );
               return (
                 <tr

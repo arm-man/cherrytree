@@ -2,7 +2,9 @@
 
 Run against the development database with the externally managed partners and ancestors tables already present. Do not change database/ files. Use uniquely named disposable records for mutation checks and remove only those fixtures afterward. Close browser and app processes and confirm test ports are no longer listening.
 
-- Confirm the heading Cherry Kin, Spouses & Ancestors, Add Cherry Kin, Add Spouse and Add Ancestor controls, and exactly six columns: Full Name, Birthday, Death Day, Parent's Full Name, Phone Number, Spouse.
+- At `/admin/people`, with `?ancestors=false`, and with `?type=ancestor`, verify Add Ancestor and the Ancestor option are absent and All includes ancestor rows.
+- Open `/admin/people?ancestors=true`. Verify both controls appear and the flag survives filtering, refresh, and returning from each form.
+- Confirm the heading "Cherry Kin and Spouses" with and without `ancestors=true`. With the flag enabled, confirm the Add Cherry Kin, Add Spouse and Add Ancestor controls, and exactly six columns: Full Name, Birthday, Death Day, Parent's Full Name, Phone Number, Spouse.
 - All defaults to the combined alphabetized list. Cherry Kin shows only people rows; Spouse shows only partners rows; Ancestor shows only ancestors rows. All includes all three types, which use the same row colors.
 - Verify Cherry Kin name, dates, resolved parent, formatted phone, and blank Spouse. Verify Spouse name, optional dates, blank parent/phone, and associated Cherry Kin name. Nulls remain blank and dates use abbreviated months.
 - Search every displayed field. Check case-insensitive partial matching and trimming. Combine Search with each Type, change both in either order, and verify empty results. Legacy spouse fields must not match.

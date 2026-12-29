@@ -158,7 +158,7 @@ Primary user goal: view birthdays, see how people are related, and conveniently 
 
 - Admin pages use #E8F1F5 as the main background color and #5B8FA8 as the secondary/highlight color to distinguish them from regular pages.
 - The initial administration feature is part of the same Cherry Tree application and is available without authentication. Administrator authentication may be added later.
-- The Cherry Kin, Spouses & Ancestors list is available at `/admin/people`.
+- The heading at `/admin/people` is "Cherry Kin and Spouses" regardless of the `ancestors` query parameter.
   - Load Cherry Kin from people, Spouses from partners, and Ancestors from ancestors, combined and sorted alphabetically by Full Name.
   - Each entry is clickable with columns in exactly this order: Full Name, Birthday, Death Day, Parent's Full Name, Phone Number, Spouse.
   - Cherry Kin rows retain their name, dates, Parent and Phone Number, with blank Spouse. Spouse rows display their own name and optional dates, blank Parent and Phone Number, and the associated Cherry Kin Full Name in Spouse.
@@ -166,9 +166,9 @@ Primary user goal: view birthdays, see how people are related, and conveniently 
   - Use compact table text and cell spacing, with more available width on large screens, to minimize horizontal scrolling. Use slightly larger text with dense rows and minimal vertical gaps to show more names at once. Long names and column headings may wrap; dates and phone numbers stay on one line. Keep every value fully accessible, name links at least 24 pixels tall, and horizontal scrolling where needed.
   - All null optional values remain blank. The single top-level Cherry Kin's Parent remains blank. Admin date displays, including Parent options, use abbreviated English months, e.g. Dec 14, 1975; public date formatting is unchanged.
   - A Search text box filters the list immediately using a case-insensitive partial-text match against all six displayed fields, including formatted dates and phone numbers. Hidden legacy fields are never searched.
-  - A Type dropdown next to Search offers All (default), Cherry Kin, Spouse, and Ancestor. Search and Type combine with AND logic. Leading and trailing whitespace in the Search text is ignored.
+  - A Type dropdown next to Search offers All (default), Cherry Kin, and Spouse. Show the Ancestor option and Add Ancestor button only when the URL includes `ancestors=true`. Otherwise, treat `type=ancestor` as All. All still includes Ancestor rows. Search and Type combine with AND logic. Leading and trailing whitespace in the Search text is ignored.
   - If Search produces no results, display "No Cherry Kin, Spouses or Ancestors found."
-  - Preserve Search and Type when returning from any Add or Edit form.
+  - Preserve `ancestors=true` while filtering and preserve it alongside Search and Type when returning from any Add or Edit form.
   - An Add Cherry Kin button navigates to `/admin/people/new`.
   - Clicking a Cherry Kin navigates to `/admin/people/[id]/edit` for that Cherry Kin.
 - The Add Cherry Kin and Edit Cherry Kin forms contain fields in exactly this order: First Name, Last Name, Birthday, Death Day, Parent, Step / Adopted child, Phone Number.
@@ -205,7 +205,7 @@ Primary user goal: view birthdays, see how people are related, and conveniently 
 
 ### Ancestor Forms
 
-- Add Ancestor appears alongside the existing add controls and opens /admin/ancestors/new. An Ancestor row opens /admin/ancestors/[id]/edit using its own ancestors.id.
+- When visible, Add Ancestor opens /admin/ancestors/new. An Ancestor row opens /admin/ancestors/[id]/edit using its own ancestors.id.
 - Fields, in order: First Name, Last Name, Birthday, Death Day, Spouse. Names and Birthday are required; Death Day and plain-text Spouse are optional. Do not show Parent, Phone Number, or association dropdowns.
 - Trim names and Spouse; blank optional values become NULL and may be cleared on edit. Birthday must be a valid date and not future. Death Day must be a valid date on or after Birthday and not future; equal dates are allowed. Reuse the existing date inputs, client/server validation conventions, pending protection, error display, and admin styling.
 - Successful creation or editing returns to the freshly loaded admin list, preserving Search and Type. Cancel/Return leaves without saving. Unchanged edits stay on the form with "No changes were made." Existing Cherry Kin and Spouse creation behavior remains unchanged.
