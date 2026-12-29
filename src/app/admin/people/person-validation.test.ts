@@ -27,7 +27,7 @@ const child: AdminPerson = {
   ...root,
   id: 2,
   firstName: "Amy",
-  birthday: "1962-05-17",
+  birthday: "1964-05-17",
   deathday: null,
   parentId: 1,
 };
@@ -35,7 +35,7 @@ const grandchild: AdminPerson = {
   ...child,
   id: 3,
   firstName: "Zoe",
-  birthday: "1980-01-01",
+  birthday: "1982-01-01",
   parentId: 2,
 };
 const people = [root, child, grandchild];
@@ -110,37 +110,47 @@ test("Birthday and Death Day use supplied today, including the current day", () 
   rejects({ ...valid, deathday: "1999-12-31" }, "INVALID_DEATHDAY");
   assert.equal(
     validatePerson(
-      { ...valid, birthday: today, deathday: today },
+      { ...valid, parentId: 3, birthday: today, deathday: today },
       people,
       today,
     ).deathday,
     today,
   );
   assert.equal(
-    validatePerson({ ...valid, birthday: "2026-09-06" }, people, "2026-09-06")
-      .birthday,
+    validatePerson(
+      { ...valid, parentId: 3, birthday: "2026-09-06" },
+      people,
+      "2026-09-06",
+    ).birthday,
     "2026-09-06",
   );
 });
 
-test("Parent eligibility includes exactly 15 years and excludes a one-day shortfall", () => {
-  assert.equal(isEligibleParentBirthday("1947-05-17", "1962-05-17"), true);
-  assert.equal(isEligibleParentBirthday("1947-05-17", "1962-05-16"), false);
-  rejects({ ...valid, birthday: "1962-05-16" }, "PARENT_TOO_YOUNG");
+test("Parent eligibility starts on the 17th birthday", () => {
+  assert.equal(isEligibleParentBirthday("1947-05-17", "1964-05-17"), true);
+  assert.equal(isEligibleParentBirthday("1947-05-17", "1964-05-16"), false);
+  rejects({ ...valid, birthday: "1964-05-16" }, "PARENT_TOO_YOUNG");
   assert.equal(
-    validatePerson({ ...valid, birthday: "1962-05-17" }, people, today)
+    validatePerson({ ...valid, birthday: "1964-05-17" }, people, today)
       .parentId,
     1,
   );
 });
 
+test("Parent eligibility ends on the 56th birthday", () => {
+  assert.equal(isEligibleParentBirthday(root.birthday, "2002-05-17"), true);
+  assert.equal(isEligibleParentBirthday(root.birthday, "2003-05-16"), true);
+  assert.equal(isEligibleParentBirthday(root.birthday, "2003-05-17"), false);
+  rejects({ ...valid, birthday: "2003-05-17" }, "PARENT_TOO_OLD");
+});
+
 test("Parent eligibility ignores current age and age at death", () => {
   assert.equal(
-    validatePerson({ ...valid, birthday: today }, people, today).parentId,
+    validatePerson(valid, people, today).parentId,
     1,
   );
   assert.deepEqual(
-    getEligibleParents(people, "1962-05-17").map((person) => person.id),
+    getEligibleParents(people, "1964-05-17").map((person) => person.id),
     [1],
   );
 });
@@ -153,12 +163,16 @@ test("Parent options sort Full Names and exclude self and descendants at any dep
     deepPeople.push(parent);
   }
   assert.deepEqual(
-    getEligibleParents(deepPeople, today, 2).map((person) => person.id),
+    getEligibleParents(deepPeople, "2000-01-01", 2).map((person) => person.id),
     [1],
   );
   assert.deepEqual(
-    getEligibleParents(people, today).map((person) => person.id),
+    getEligibleParents(people, "2000-01-01").map((person) => person.id),
     [2, 1, 3],
+  );
+  assert.deepEqual(
+    getEligibleParents(people, today).map((person) => person.id),
+    [3],
   );
   assert.deepEqual(getEligibleParents(people, "invalid"), []);
   assert.deepEqual(getEligibleParents(people, today, 1), []);

@@ -150,7 +150,7 @@ For administrative creation and editing:
 - A blank Death Day is stored as null.
 - Phone Number is nullable; blank values become null. Normalize and validate phones using Product.md. 
 - id=1 must have parent_id of null. Every other Cherry Kin must have a non-null parent_id that references an existing Cherry Kin.
-- The proposed Parent must have been at least 15 years old on the Cherry Kin's Birthday.
+- The proposed Parent must have been 17 to 55 years old (inclusive) on the Cherry Kin's Birthday.
 - A Cherry Kin cannot be their own Parent.
 - A Cherry Kin's descendant cannot become that Cherry Kin's Parent.
 - Every successful write must preserve exactly one root and an acyclic parent graph.

@@ -247,17 +247,18 @@ export function PersonForm({
                 options={options}
                 selected={selectedParent}
                 disabled={pending || Boolean(parentDisabled)}
+                helpId={parentDisabled ? "parent-help" : undefined}
                 error={errors.parentId}
                 onChange={(id) => change("parentId", id)}
                 onBlur={() => validateField("parentId")}
               />
-              <p id="parent-help" className={styles.help}>
-                {person?.id === 1
-                  ? "This Cherry Kin has no Parent."
-                  : parentDisabled
-                    ? "Enter a valid Birthday to choose a Parent."
-                    : "Select a Parent who was at least 15 years old on Birthday."}
-              </p>
+              {parentDisabled && (
+                <p id="parent-help" className={styles.help}>
+                  {person?.id === 1
+                    ? "This Cherry Kin has no Parent."
+                    : "Enter a valid Birthday to choose a Parent."}
+                </p>
+              )}
               {errors.parentId && (
                 <p className={styles.error} id="parentId-error" role="alert">
                   {errors.parentId}

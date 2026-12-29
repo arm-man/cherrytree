@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { AdminWordmark } from "./AdminWordmark";
 import styles from "./admin.module.css";
 
 export const runtime = "nodejs";
@@ -11,11 +11,7 @@ export default function AdminPeopleLayout({
 }) {
   return (
     <main className={`page-shell ${styles.admin}`} data-theme="admin">
-      <Link href="/" className="wordmark" aria-label="Cherry Tree home">
-        <span className="wordmark-label">
-          Cherry <span>Tree</span>
-        </span>
-      </Link>
+      <AdminWordmark />
       {children}
     </main>
   );

@@ -1,5 +1,6 @@
 import type { Person } from "@/server/people";
 import type { AdminPerson } from "@/server/admin-people-db";
+import { calculateAge } from "../../date-calculations.ts";
 import { isValidPhoneNumber, normalizePhoneNumber } from "./phone-number.ts";
 
 export interface PersonValues {
@@ -19,6 +20,7 @@ export type PersonErrorCode =
   | "INVALID_PHONE_NUMBER"
   | "INVALID_PARENT"
   | "PARENT_TOO_YOUNG"
+  | "PARENT_TOO_OLD"
   | "RELATIONSHIP_CYCLE"
   | "NO_CHANGES"
   | "PERSON_NOT_FOUND";
@@ -49,19 +51,23 @@ export function isValidDateOnly(value: string): boolean {
   );
 }
 
+function parentAgeError(
+  parentBirthday: string,
+  birthday: string,
+): PersonErrorCode | null {
+  if (!isValidDateOnly(birthday) || !isValidDateOnly(parentBirthday))
+    return "INVALID_PARENT";
+  const age = calculateAge(parentBirthday, birthday);
+  if (age < 17) return "PARENT_TOO_YOUNG";
+  if (age > 55) return "PARENT_TOO_OLD";
+  return null;
+}
+
 export function isEligibleParentBirthday(
   parentBirthday: string,
   birthday: string,
 ): boolean {
-  if (!isValidDateOnly(birthday) || !isValidDateOnly(parentBirthday))
-    return false;
-  const [year, month, day] = birthday.split("-").map(Number);
-  const cutoffYear = year - 15;
-  if (cutoffYear < 1) return false;
-  // Calendar subtraction clamps February 29 to February 28 in a non-leap year.
-  const cutoffDay = month === 2 && day === 29 ? 28 : day;
-  const cutoff = `${String(cutoffYear).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(cutoffDay).padStart(2, "0")}`;
-  return parentBirthday <= cutoff;
+  return parentAgeError(parentBirthday, birthday) === null;
 }
 
 export function getDescendantIds(
@@ -269,10 +275,11 @@ export function validatePerson(
         "parentId",
       );
     }
-    if (!isEligibleParentBirthday(parent.birthday, input.birthday)) {
+    const ageError = parentAgeError(parent.birthday, input.birthday);
+    if (ageError) {
       throw new PersonValidationError(
-        "PARENT_TOO_YOUNG",
-        "Parent must have been at least 15 years old on Birthday.",
+        ageError,
+        "Parent must have been 17 to 55 years old when the child was born.",
         "parentId",
       );
     }

@@ -128,8 +128,8 @@ export function AdminPeopleList({ rows }: { rows: AdminListRow[] }) {
                 "Birthday",
                 "Death Day",
                 "Parent's Full Name",
-                "Phone Number",
                 "Spouse",
+                "Phone Number",
               ].map((label) => (
                 <th key={label} scope="col">
                   {label}
@@ -166,8 +166,8 @@ export function AdminPeopleList({ rows }: { rows: AdminListRow[] }) {
                   <td>{person.birthday}</td>
                   <td>{person.deathday}</td>
                   <td>{person.parentName}</td>
-                  <td>{person.phoneNumber}</td>
                   <td>{person.spouseName}</td>
+                  <td>{person.phoneNumber}</td>
                 </tr>
               );
             })}

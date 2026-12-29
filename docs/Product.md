@@ -179,7 +179,7 @@ Primary user goal: view birthdays, see how people are related, and conveniently 
   - Phone Number accepts exactly 10 U.S. digits after removing spaces, parentheses, hyphens, and periods. Reject other characters, country codes, and extensions; do not validate area codes or exchanges. Store digits only; display as (703) 555-1234 in the list and edit form. Validate on both client and server.
   - The Parent control is a searchable dropdown sorted alphabetically by Full Name. Each option displays the Cherry Kin's Full Name and Birthday.
   - Parent appears immediately after Death Day and before Phone Number in the form. On the Add Cherry Kin page, Parent remains disabled until a valid Birthday is entered.
-  - A Cherry Kin is eligible to be selected as Parent only if the proposed Parent was at least 15 years old when the Cherry Kin was born.
+  - A Cherry Kin is eligible to be selected as Parent only if the proposed Parent was 17 to 55 years old (inclusive) when the Cherry Kin was born.
   - On the Edit Cherry Kin page, the Cherry Kin being edited and all of that Cherry Kin's descendants are excluded from the Parent options.
   - When editing id=1, Parent displays no value and is disabled. No other Cherry Kin may have a null Parent.
   - Client-side validation provides immediate feedback, but the server validates all fields and relationship rules before saving.

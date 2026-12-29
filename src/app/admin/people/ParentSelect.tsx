@@ -14,6 +14,7 @@ export function ParentSelect({
   options,
   selected,
   disabled,
+  helpId,
   error,
   onChange,
   onBlur,
@@ -21,6 +22,7 @@ export function ParentSelect({
   options: AdminPerson[];
   selected: AdminPerson | undefined;
   disabled: boolean;
+  helpId?: string;
   error?: string;
   onChange: (id: number | null) => void;
   onBlur: () => void;
@@ -66,7 +68,9 @@ export function ParentSelect({
           expanded && active ? `parent-option-${active.id}` : undefined
         }
         aria-invalid={Boolean(error)}
-        aria-describedby={`parent-help${error ? " parentId-error" : ""}`}
+        aria-describedby={
+          [helpId, error && "parentId-error"].filter(Boolean).join(" ") || undefined
+        }
         aria-required={!disabled}
         autoComplete="off"
         disabled={disabled}

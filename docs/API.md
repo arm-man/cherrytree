@@ -142,6 +142,7 @@ Expected errors include:
 - `INVALID_PHONE_NUMBER`
 - `INVALID_PARENT`
 - `PARENT_TOO_YOUNG`
+- `PARENT_TOO_OLD`
 - `RELATIONSHIP_CYCLE`
 
 ### Edit a Cherry Kin
