@@ -68,7 +68,7 @@ export default function AboutPage() {
             birthday, and connection is no small task.
           </p>
           <p>
-            That is why Ronald Wade Cherry created the original Cherry Tree
+            That is why Ronald Wade Cherry, my father, created the original Cherry Tree
             website&mdash;a place dedicated to preserving and sharing the history
             of
             the Cherry family. The colors, layout, and imagery of this site are
@@ -77,6 +77,7 @@ export default function AboutPage() {
             today I am proud to follow in his footsteps by continuing what he
             started.
           </p>
+          <p className={styles.signature}>Wade Cherry</p>
         </div>
       </article>
     </main>

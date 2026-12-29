@@ -101,6 +101,11 @@
   line-height: 1.75;
 }
 
+.signature {
+  font-style: italic;
+  text-align: right;
+}
+
 @media (max-width: 34rem) {
   .content {
     padding-top: 0;
