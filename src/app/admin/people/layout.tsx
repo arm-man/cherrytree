@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { AdminWordmark } from "./AdminWordmark";
 import styles from "./admin.module.css";
 
@@ -11,7 +11,9 @@ export default function AdminPeopleLayout({
 }) {
   return (
     <main className={`page-shell ${styles.admin}`} data-theme="admin">
-      <AdminWordmark />
+      <Suspense fallback={null}>
+        <AdminWordmark />
+      </Suspense>
       {children}
     </main>
   );
